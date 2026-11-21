@@ -1,3 +1,6 @@
+> [!WARNING]
+> Unified Wind is still in beta development, so API code *might* change over time. I will try my best to avoid breaking people's mods, but bear with me here for a little while!
+
 ## Setup
 #### Add Unified Wind as an optional dependency
 I do not currently have a Maven repository, so you will either have to add it from a local jar or from Modrinth's maven.
