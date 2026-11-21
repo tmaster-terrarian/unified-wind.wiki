@@ -1,4 +1,5 @@
-### Add Unified Wind as an optional dependency
+## Setup
+#### Add Unified Wind as an optional dependency
 I do not currently have a Maven repository, so you will either have to add it from a local jar or from Modrinth's maven.
 
 `build.gradle`
@@ -13,7 +14,24 @@ unified_wind_version=0.4.0
 
 replace the version number with whatever the latest (or your preferred) version is.
 
-### Creating a `WindDriver` class
+## Receiving Wind
+if you want your mod to be able to be *controlled by* Unified Wind, the implementation is fairly simple.
+
+let's say this example is in the `tick` function of a particle. to get a `WindData` instance, just call one of the functions directly from the `UnifiedWind` class:
+```java
+if(ModList.get().isLoaded("unified_wind"))
+{
+    // note: the functions that don't have a "level" argument are client-side only!!
+    WindData data = UnifiedWind.getWind(x, y, z);
+    this.xd = data.getX();
+    this.zd = data.getZ();
+}
+```
+this will make the custom particle follow the wind directly. you can extrapolate more complex behavior from here!
+
+for particles *specifically*, Unified Wind has a handy function called `applyWindToParticle`, which takes a particle and a `forced` flag. if `forced` is set to `true`, the velocity will be *directly set* to the wind velocity, which works better for things like torch particles. if `forced` is set to `false`, the velocity will *ease towards* the wind velocity, which looks more natural for things like falling leaves.
+
+## Providing Wind: Creating a `WindDriver` Class
 if your goal is to *control* the wind in the game, you'll want a wind driver. Wind drivers have one function, which takes a level and a high-precision position and returns an instance of `WindData`, which stores velocity information and provides different ways of obtaining the wind velocity.
 
 example for a mod named "Awesome Wind Mod":
