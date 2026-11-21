@@ -64,7 +64,7 @@ the above example causes all mods affected by Unified Wind to follow a global, c
 
 the world's your oyster here, you can do nearly anything with the information available. see `api/DefaultWindDriver.java` for an advanced example.
 
-from here, for now you'll need to contact me directly via email (bscit@unixgirl.gay) to get it working. Eventually, I'd like to make wind drivers have their own registry which would remove the need for me to add support in update releases!
+from here, for now you'll need to contact me directly via email (bscit@unixgirl.gay) to get it working on this end. Eventually, I'd like to make wind drivers have their own registry which would remove the need for me to add support in update releases!
 
 > [!NOTE]
 > The `pos` argument is the *integer* position of the wind sample. To get a floating point position for better precision, the `subPos` argument acts as a ***sub-position of the BlockPos***, ie it will always be a position between (0.0, 0.0, 0.0) and (1.0, 1.0, 1.0), which can be added to the `pos` value like this: `Vector3d floatingPointPos = new Vector3d(pos.getX() + subPos.x, pos.getY() + subPos.y, pos.getZ() + subPos.z)`. The reason that it's implemented this way is because I wanted to make absolutely sure that it would properly calculate wind no matter how far the sample is from the world origin. (obligatory link to the IEEE 754 precision error wiki page here)
