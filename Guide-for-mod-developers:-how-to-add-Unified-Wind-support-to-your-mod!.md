@@ -31,7 +31,7 @@ this will make the custom particle follow the wind directly. you can extrapolate
 
 for particles *specifically*, Unified Wind has a handy function called `applyWindToParticle`, which takes a particle and a `forced` flag. if `forced` is set to `true`, the velocity will be *directly set* to the wind velocity, which works better for things like torch particles. if `forced` is set to `false`, the velocity will *ease towards* the wind velocity, which looks more natural for things like falling leaves.
 
-## Providing Wind: Creating a `WindDriver` Class
+## Providing Wind
 > Wind drivers, and subsequently the ability for mods to provide their own wind behavior, were added in version `0.4.0`
 
 if your goal is to *control* the wind in the game, you'll want a wind driver. Wind drivers have one function, which takes a `Level` and a position and returns an instance of `WindData`, which stores velocity information and provides different ways of obtaining the wind velocity.
