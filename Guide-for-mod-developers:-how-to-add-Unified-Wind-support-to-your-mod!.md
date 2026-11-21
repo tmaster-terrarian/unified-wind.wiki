@@ -34,6 +34,8 @@ for particles *specifically*, Unified Wind has a handy function called `applyWin
 ## Providing Wind: Creating a `WindDriver` Class
 if your goal is to *control* the wind in the game, you'll want a wind driver. Wind drivers have one function, which takes a level and a high-precision position and returns an instance of `WindData`, which stores velocity information and provides different ways of obtaining the wind velocity.
 
+wind driver behavior should be consistent across client **and** server, and preferably without need for synchronization (like using `level.getGameTime()` instead of using the system clock for noise sampling). strange behavior arises when the client and server have different wind drivers enabled, as anything server-side will be desynced from anything client-side, which ruins the whole point of unifying the wind in the first place!
+
 example for a mod named "Awesome Wind Mod":
 ```java
 package gay.unixgirl.awesome_wind_mod.compat.unified_wind;
