@@ -1,1 +1,1 @@
-[[Wind drivers: how to add Unified Wind support to your mod!]]
+[[Guide for mod developers: how to add Unified Wind support to your mod!]]
