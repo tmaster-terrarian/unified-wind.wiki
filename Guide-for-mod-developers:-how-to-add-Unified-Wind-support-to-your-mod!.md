@@ -15,7 +15,7 @@ unified_wind_version=0.4.0
 replace the version number with whatever the latest (or your preferred) version is.
 
 ## Receiving Wind
-if you want your mod to be able to be *controlled by* Unified Wind, the implementation is fairly simple.
+if you want your mod to be able to be *controlled by* Unified Wind, the implementation is fairly simple. (if you implement this in your mod, it saves me a LOT of pain compared to if I had made a mixin in Unified Wind to do the same thing!!)
 
 let's say this example is in the `tick` function of a particle. to get a `WindData` instance, just call one of the functions directly from the `UnifiedWind` class:
 ```java
