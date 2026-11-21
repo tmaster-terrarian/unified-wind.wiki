@@ -1,1 +1,1 @@
-Welcome to the unified-wind wiki!
+[[Wind drivers: how to add Unified Wind support to your mod!]]
